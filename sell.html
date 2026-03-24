@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sell Your Phone - FANTA TECH</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f5f5;
+        }
+        
+        /* Header - Same as index.html */
+        header {
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .logo-icon {
+            font-size: 3.5rem;
+            background: linear-gradient(135deg, #ff6b35, #f7931e);
+            border-radius: 50%;
+            width: 80px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        .logo-text {
+            text-align: left;
+        }
+        
+        .logo-text h1 {
+            font-size: 2.2rem;
+            letter-spacing: 2px;
+            font-weight: bold;
+            background: linear-gradient(135deg, #ff6b35, #f7931e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .logo-text p {
+            font-size: 0.85rem;
+            opacity: 0.9;
+            letter-spacing: 1px;
+        }
+        
+        .tagline {
+            font-size: 0.75rem;
+            color: #ff6b35;
+            margin-top: 5px;
+        }
+        
+        .contact-bar {
+            background: rgba(0,0,0,0.2);
+            padding: 12px;
+            margin-top: 15px;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            border-radius: 30px;
+        }
+        
+        .contact-bar a {
+            color: #ff6b35;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        
+        .contact-bar a:hover {
+            color: white;
+        }
+        
+        nav {
+            background: #2c5364;
+            padding: 12px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            padding: 8px 12px;
+            border-radius: 5px;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+        
+        nav a:hover {
+            background: #ff6b35;
+            transform: translateY(-2px);
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        
+        .form-card {
+            background: white;
+            border-radius: 20px;
+            padding: 35px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .form-card h2 {
+            color: #2c5364;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+        
+        .form-card p {
+            text-align: center;
+            color: #666;
+            margin-bottom: 25px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #333;
+        }
+        
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            font-size: 14px;
+            font-family: inherit;
+        }
+        
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: #ff6b35;
+        }
+        
+        .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 10px;
+        }
+        
+        .checkbox-group label {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-weight: normal;
+            cursor: pointer;
+        }
+        
+        .image-preview {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .image-preview img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 2px solid #ff6b35;
+        }
+        
+        .btn {
+            width: 100%;
+            padding: 14px;
+            background: #ff6b35;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .btn:hover {
+            background: #e55a2a;
+            transform: translateY(-2px);
+        }
+        
+        .btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .contact-section {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            margin: 40px auto;
+            max-width: 1200px;
+        }
+        
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-top: 20px;
+        }
+        
+        .contact-item {
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .contact-icon {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+        
+        .contact-item h3 {
+            color: #2c5364;
+            margin-bottom: 8px;
+        }
+        
+        .contact-item a {
+            color: #ff6b35;
+            text-decoration: none;
+        }
+        
+        footer {
+            background: #0f2027;
+            color: white;
+            text-align: center;
+            padding: 30px;
+            margin-top: 40px;
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+        
+        .footer-links a {
+            color: #ff6b35;
+            text-decoration: none;
+        }
+        
+        .success-message {
+            background: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            text-align: center;
+            border-left: 4px solid #28a745;
+        }
+        
+        .error-message {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            text-align: center;
+            border-left: 4px solid #dc3545;
+        }
+        
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 2px solid white;
+            border-top-color: transparent;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin-right: 8px;
+            vertical-align: middle;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        .float-whatsapp {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #25d366;
+            color: white;
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            text-decoration: none;
+            z-index: 1000;
+            transition: 0.3s;
+            animation: bounce 2s infinite;
+        }
+        
+        .float-telegram {
+            position: fixed;
+            bottom: 30px;
+            right: 100px;
+            background: #0088cc;
+            color: white;
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            text-decoration: none;
+            z-index: 1000;
+            transition: 0.3s;
+        }
+        
+        .float-phone {
+            position: fixed;
+            bottom: 30px;
+            right: 170px;
+            background: #ff6b35;
+            color: white;
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            text-decoration: none;
+            z-index: 1000;
+            transition: 0.3s;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .float-whatsapp:hover, .float-telegram:hover, .float-phone:hover {
+            transform: scale(1.1);
+        }
+        
+        @media (max-width: 768px) {
+            .float-phone { right: 130px; width: 45px; height: 45px; font-size: 1.3rem; }
+            .float-telegram { right: 80px; width: 45px; height: 45px; font-size: 1.3rem; }
+            .float-whatsapp { width: 45px; height: 45px; font-size: 1.3rem; }
+            .form-card { padding: 25px; }
+            .checkbox-group { flex-direction: column; gap: 8px; }
+            nav a { margin: 5px; font-size: 0.7rem; display: inline-block; }
+            .logo-text h1 { font-size: 1.5rem; }
+            .logo-icon { width: 60px; height: 60px; font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <div class="logo-icon">📱🔧</div>
+            <div class="logo-text">
+                <h1>FANTA TECH</h1>
+                <p>Mobile Center</p>
+                <div class="tagline">🔧 Sell | Buy | Service 📱</div>
+            </div>
+        </div>
+        <div class="contact-bar">
+            📞 <a href="tel:0923236565">0923236565</a>
+            <span>|</span>
+            📞 <a href="tel:0934741865">0934741865</a>
+            <span>|</span>
+            💬 <a href="https://t.me/FantaTech12" target="_blank">@FantaTech12</a>
+            <span>|</span>
+           📱 <a href="https://wa.me/251923236565?text=Hello%20FANTA%20TECH" target="_blank">WhatsApp</a>
+    </header>
+    
+    <nav>
+        <a href="index.html">🏠 Home</a>
+        <a href="products.html">📱 Phones for Sale</a>
+        <a href="sell.html" style="background:#ff6b35;">💰 Sell Your Phone</a>
+        <a href="#contact">📞 Contact</a>
+    </nav>
+    
+    <div class="container">
+        <div class="form-card">
+            <h2>💰 Sell Your Phone</h2>
+            <p>Get the best price for your used phone. We'll contact you within 24 hours!</p>
+            
+            <div id="message"></div>
+            
+            <form id="sellForm" enctype="multipart/form-data">
+                <div class="form-group">
+                    <label>Your Full Name *</label>
+                    <input type="text" id="name" placeholder="e.g., Abebe Kebede" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Phone Number *</label>
+                    <input type="tel" id="phone" placeholder="09XXXXXXXX" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Telegram Username</label>
+                    <input type="text" id="telegram" placeholder="@username">
+                </div>
+                
+                <div class="form-group">
+                    <label>Email (optional)</label>
+                    <input type="email" id="email" placeholder="youremail@gmail.com">
+                </div>
+                
+                <div class="form-group">
+                    <label>Phone Brand *</label>
+                    <select id="brand" required>
+                        <option value="">Select Brand</option>
+                        <option value="Samsung">Samsung</option>
+                        <option value="Apple">Apple (iPhone)</option>
+                        <option value="Xiaomi">Xiaomi</option>
+                        <option value="Tecno">Tecno</option>
+                        <option value="Infinix">Infinix</option>
+                        <option value="Huawei">Huawei</option>
+                        <option value="Oppo">Oppo</option>
+                        <option value="Vivo">Vivo</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>Phone Model *</label>
+                    <input type="text" id="model" placeholder="e.g., Galaxy S23, iPhone 14 Pro" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Storage Capacity</label>
+                    <select id="storage">
+                        <option value="">Select Storage</option>
+                        <option value="64GB">64GB</option>
+                        <option value="128GB">128GB</option>
+                        <option value="256GB">256GB</option>
+                        <option value="512GB">512GB</option>
+                        <option value="1TB">1TB</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>Condition *</label>
+                    <select id="condition" required>
+                        <option value="">Select Condition</option>
+                        <option value="Excellent">Excellent - No scratches, works perfectly</option>
+                        <option value="Good">Good - Minor scratches, fully functional</option>
+                        <option value="Fair">Fair - Visible wear, functional</option>
+                        <option value="Damaged">Damaged - Broken screen, battery issues, etc.</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>Issues (check all that apply)</label>
+                    <div class="checkbox-group">
+                        <label><input type="checkbox" value="Screen cracked"> 📱 Screen cracked</label>
+                        <label><input type="checkbox" value="Battery issue"> 🔋 Battery issue</label>
+                        <label><input type="checkbox" value="Charging issue"> ⚡ Charging issue</label>
+                        <label><input type="checkbox" value="Camera issue"> 📷 Camera issue</label>
+                        <label><input type="checkbox" value="Water damage"> 💧 Water damage</label>
+                        <label><input type="checkbox" value="FRP lock"> 🔒 FRP lock</label>
+                        <label><input type="checkbox" value="Network lock"> 📡 Network lock</label>
+                        <label><input type="checkbox" value="Other"> 🔧 Other</label>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Other Issues (please describe)</label>
+                    <textarea id="other_issue" rows="3" placeholder="Describe any other issues or details..."></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label>IMEI Number (optional)</label>
+                    <input type="text" id="imei" placeholder="15-digit IMEI number (dial *#06#)">
+                </div>
+                
+                <div class="form-group">
+                    <label>Upload Photos (up to 5 images)</label>
+                    <input type="file" id="images" accept="image/*" multiple>
+                    <div class="image-preview" id="imagePreview"></div>
+                    <small style="color: #666;">📸 Upload front, back, and any damage areas for better quote</small>
+                </div>
+                
+                <button type="submit" class="btn" id="submitBtn">💰 Submit for Quote</button>
+            </form>
+            
+            <p style="text-align: center; margin-top: 20px; font-size: 13px; color: #666;">
+                📞 Or call us directly: <strong>0923236565</strong> / <strong>0934741865</strong><br>
+                💬 Or message on Telegram: <a href="https://t.me/FantaTech12" style="color:#ff6b35;">@FantaTech12</a>
+            </p>
+        </div>
+    </div>
+    
+    <div class="contact-section" id="contact">
+        <h2 style="text-align: center; color: #2c5364;">📞 Contact Us</h2>
+        <div class="contact-grid">
+            <div class="contact-item"><div class="contact-icon">📍</div><h3>Address</h3><p>Megenagna, 3rd Floor<br>Near Bank of Abyssinia</p></div>
+            <div class="contact-item"><div class="contact-icon">📞</div><h3>Call Us</h3><p><a href="tel:0923236565">0923236565</a><br><a href="tel:0934741865">0934741865</a></p></div>
+            <div class="contact-item"><div class="contact-icon">💬</div><h3>Telegram</h3><p><a href="https://t.me/FantaTech12">@FantaTech12</a></p></div>
+            <div class="contact-item"><div class="contact-icon">📱</div><h3>WhatsApp</h3><p><a href="https://wa.me/251923236565">0923236565</a></p></div>
+            <div class="contact-item"><div class="contact-icon">🕐</div><h3>Hours</h3><p>Mon-Sat: 9AM-6PM<br>Sun: 10AM-4PM</p></div>
+        </div>
+    </div>
+    
+    <footer>
+        <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="products.html">Phones for Sale</a>
+            <a href="sell.html">Sell Your Phone</a>
+            <a href="#contact">Contact</a>
+            <a href="admin.html" style="color: #888;">🔐 Admin</a>
+        </div>
+        <p>📍 Megenagna, 3rd Floor | 📞 0923236565 / 0934741865 | 💬 @FantaTech12 | 📱 WhatsApp: 0923236565</p>
+        <p>&copy; 2026 FANTA TECH - Mobile Center</p>
+    </footer>
+    
+    <a href="https://wa.me/251923236565" class="float-whatsapp" target="_blank">📱</a>
+    <a href="https://t.me/FantaTech12" class="float-telegram" target="_blank">💬</a>
+    <a href="tel:0923236565" class="float-phone">📞</a>
+    
+    <script>
+        // Telegram Bot Configuration
+        const TELEGRAM_BOT_TOKEN = '8548821275:AAF5jNC796y6G8Ju11VRl_-R3jVmGjG5ChI';
+        const TELEGRAM_CHAT_ID = '7950282816';
+        
+        // Image preview
+        document.getElementById('images').addEventListener('change', function(e) {
+            const preview = document.getElementById('imagePreview');
+            preview.innerHTML = '';
+            const files = this.files;
+            
+            for(let i = 0; i < files.length && i < 5; i++) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const img = document.createElement('img');
+                    img.src = e.target.result;
+                    preview.appendChild(img);
+                };
+                reader.readAsDataURL(files[i]);
+            }
+        });
+        
+        // Form submission with Telegram
+        document.getElementById('sellForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const submitBtn = document.getElementById('submitBtn');
+            const originalText = submitBtn.innerHTML;
+            
+            submitBtn.innerHTML = '<span class="loading"></span> Sending to FANTA TECH...';
+            submitBtn.disabled = true;
+            
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const telegram = document.getElementById('telegram').value;
+            const email = document.getElementById('email').value;
+            const brand = document.getElementById('brand').value;
+            const model = document.getElementById('model').value;
+            const storage = document.getElementById('storage').value;
+            const condition = document.getElementById('condition').value;
+            const otherIssue = document.getElementById('other_issue').value;
+            const imei = document.getElementById('imei').value;
+            
+            const issues = [];
+            document.querySelectorAll('input[type="checkbox"]:checked').forEach(cb => {
+                issues.push(cb.value);
+            });
+            
+            const now = new Date();
+            const dateTime = now.toLocaleString('en-ET', { timeZone: 'Africa/Addis_Ababa' });
+            
+            let message = `╔══════════════════════════════════════════════════╗\n`;
+            message += `║     📱 FANTA TECH - NEW SELL REQUEST! 📱      ║\n`;
+            message += `╚══════════════════════════════════════════════════╝\n\n`;
+            message += `👤 Customer: ${name}\n`;
+            message += `📞 Phone: ${phone}\n`;
+            message += `💬 Telegram: ${telegram || 'Not provided'}\n`;
+            message += `📧 Email: ${email || 'Not provided'}\n\n`;
+            message += `📱 Device: ${brand} ${model}\n`;
+            message += `💾 Storage: ${storage || 'Not specified'}\n`;
+            message += `🔧 Condition: ${condition}\n`;
+            message += `🆔 IMEI: ${imei || 'Not provided'}\n\n`;
+            message += `⚠️ Issues Reported:\n`;
+            if(issues.length > 0) {
+                issues.forEach(issue => {
+                    message += `   • ${issue}\n`;
+                });
+            } else {
+                message += `   • No issues reported\n`;
+            }
+            if(otherIssue) {
+                message += `   • Other: ${otherIssue}\n`;
+            }
+            message += `\n📅 Request Time: ${dateTime}\n`;
+            message += `━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n`;
+            message += `📞 Contact: ${phone} | 💬 @${telegram.replace('@', '') || 'FantaTech12'}\n`;
+            message += `━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━`;
+            
+            try {
+                const response = await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        chat_id: TELEGRAM_CHAT_ID,
+                        text: message,
+                        disable_web_page_preview: true
+                    })
+                });
+                
+                const result = await response.json();
+                
+                if(result.ok) {
+                    document.getElementById('message').innerHTML = `
+                        <div class="success-message">
+                            ✅ <strong>Request Submitted Successfully!</strong><br><br>
+                            📱 FANTA TECH will contact you within 24 hours at:<br>
+                            📞 ${phone}<br>
+                            💬 ${telegram ? '@' + telegram.replace('@', '') : '@FantaTech12'}<br><br>
+                            🙏 Thank you for choosing FANTA TECH!
+                        </div>
+                    `;
+                    this.reset();
+                    document.getElementById('imagePreview').innerHTML = '';
+                    document.getElementById('message').scrollIntoView({ behavior: 'smooth' });
+                } else {
+                    throw new Error('Telegram API error');
+                }
+            } catch (error) {
+                document.getElementById('message').innerHTML = `
+                    <div class="error-message">
+                        ❌ <strong>Submission Failed</strong><br><br>
+                        Please contact us directly:<br>
+                        📞 Call: <strong>0923236565</strong> / <strong>0934741865</strong><br>
+                        💬 Telegram: <a href="https://t.me/FantaTech12" target="_blank">@FantaTech12</a>
+                    </div>
+                `;
+            } finally {
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+            }
+        });
+        
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if(target) target.scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+    </script>
+</body>
+</html>

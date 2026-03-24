@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FANTA TECH - Mobile Center | Megenagna</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f5f5;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .logo-icon {
+            font-size: 3.5rem;
+            background: linear-gradient(135deg, #ff6b35, #f7931e);
+            border-radius: 50%;
+            width: 80px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        .logo-text {
+            text-align: left;
+        }
+        
+        .logo-text h1 {
+            font-size: 2.2rem;
+            letter-spacing: 2px;
+            font-weight: bold;
+            background: linear-gradient(135deg,#ff6b35, #f7931e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .logo-text p {
+            font-size: 0.85rem;
+            opacity: 0.9;
+            letter-spacing: 1px;
+        }
+        
+        .tagline {
+            font-size: 0.75rem;
+            color: #ff6b35;
+            margin-top: 5px;
+        }
+        
+        .contact-bar {
+            background: rgba(0,0,0,0.2);
+            padding: 12px;
+            margin-top: 15px;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            border-radius: 30px;
+        }
+        
+        .contact-bar a {
+            color: #ff6b35;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        
+        .contact-bar a:hover {
+            color: white;
+        }
+        
+        nav {
+            background: #2c5364;
+            padding: 12px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            padding: 8px 12px;
+            border-radius: 5px;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+        
+        nav a:hover {
+            background: #ff6b35;
+            transform: translateY(-2px);
+        }
+        
+        .hero {
+            background: linear-gradient(135deg, #ff6b35, #f7931e);
+            color: white;
+            text-align: center;
+            padding: 80px 20px;
+        }
+        
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            animation: fadeInUp 0.8s ease;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            animation: fadeInUp 1s ease;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            animation: fadeInUp 1.2s ease;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .btn-primary {
+            background: white;
+            color: #ff6b35;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+        
+        .btn-secondary:hover {
+            background: white;
+            color: #ff6b35;
+            transform: translateY(-3px);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            color: #2c5364;
+            margin-bottom: 40px;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: #ff6b35;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .service-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+        
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+        
+        .service-card h3 {
+            color: #2c5364;
+            margin-bottom: 15px;
+        }
+        
+        .service-card ul {
+            list-style: none;
+            margin: 15px 0;
+        }
+        
+        .service-card li {
+            padding: 5px 0;
+            color: #666;
+        }
+        
+        .stats {
+            background: linear-gradient(135deg, #2c5364, #203a43);
+            color: white;
+            padding: 50px 0;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            text-align: center;
+        }
+        
+        .stat-card h3 {
+            font-size: 2.5rem;
+            color: #ff6b35;
+        }
+        
+        .price-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+        
+        .price-table th, .price-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .price-table th {
+            background: #2c5364;
+            color: white;
+        }
+        
+        .price-table tr:hover {
+            background: #f9f9f9;
+        }
+        
+        .price {
+            color: #ff6b35;
+            font-weight: bold;
+        }
+        
+        .contact-section {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            margin: 40px auto;
+            max-width: 1200px;
+        }
+        
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-top: 20px;
+        }
+        
+        .contact-item {
+            text-align: center;
+            padding: 20px;
+            transition: transform 0.3s;
+        }
+        
+        .contact-item:hover {
+            transform: translateY(-5px);
+        }
+        
+        .contact-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .contact-item h3 {
+            color: #2c5364;
+            margin-bottom: 10px;
+        }
+        
+        .contact-item p {
+            color: #666;
+        }
+        
+        .contact-item a {
+            color: #ff6b35;
+            text-decoration: none;
+        }
+        
+        footer {
+            background: #0f2027;
+            color: white;
+            text-align: center;
+            padding: 30px;
+            margin-top: 40px;
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+        
+        .footer-links a {
+            color: #ff6b35;
+            text-decoration: none;
+        }
+        
+        .float-whatsapp {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #25d366;
+            color: white;
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            text-decoration: none;
+            z-index: 1000;
+            transition: 0.3s;
+            animation: bounce 2s infinite;
+        }
+        
+        .float-telegram {
+            position: fixed;
+            bottom: 30px;
+            right: 100px;
+            background: #0088cc;
+            color: white;
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            text-decoration: none;
+            z-index: 1000;
+            transition: 0.3s;
+        }
+        
+        .float-phone {
+            position: fixed;
+            bottom: 30px;
+            right: 170px;
+            background: #ff6b35;
+            color: white;
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            text-decoration: none;
+            z-index: 1000;
+            transition: 0.3s;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .float-whatsapp:hover, .float-telegram:hover, .float-phone:hover {
+            transform: scale(1.1);
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 1.8rem; }
+            nav a { margin: 5px; font-size: 0.7rem; display: inline-block; }
+            .container { padding: 40px 20px; }
+            .float-phone { right: 130px; width: 45px; height: 45px; font-size: 1.3rem; }
+            .float-telegram { right: 80px; width: 45px; height: 45px; font-size: 1.3rem; }
+            .float-whatsapp { width: 45px; height: 45px; font-size: 1.3rem; }
+            .logo-text h1 { font-size: 1.5rem; }
+            .logo-icon { width: 60px; height: 60px; font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <div class="logo-icon">📱🔧</div>
+            <div class="logo-text">
+                <h1>FANTA TECH</h1>
+                <p>Mobile Center</p>
+                <div class="tagline">🔧 Sell | Buy | Service 📱</div>
+            </div>
+        </div>
+        <div class="contact-bar">
+            📞 <a href="tel:0923236565">0923236565</a>
+            <span>|</span>
+            📞 <a href="tel:0934741865">0934741865</a>
+            <span>|</span>
+            💬 <a href="https://t.me/FantaTech12" target="_blank" rel="noopener">@FantaTech12</a>
+            <span>|</span>
+            📱 <a href="https://wa.me/251923236565" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+    </header>
+    
+    <nav>
+        <a href="index.html" style="background: #ff6b35;">🏠 Home</a>
+        <a href="products.html">📱 Phones for Sale</a>
+        <a href="sell.html">💰 Sell Your Phone</a>
+        <a href="#services">🔧 Services</a>
+        <a href="#pricing">💰 Prices</a>
+        <a href="#contact">📞 Contact</a>
+    </nav>
+    
+    <div class="hero">
+        <h1>FANTA TECH Mobile Center</h1>
+        <p>Sell | Buy | Service - All Under One Roof</p>
+        <p>📍 Megenagna, 3rd Floor | 📞 0923236565 | 💬 @FantaTech12</p>
+        <div class="hero-buttons">
+            <a href="sell.html" class="btn btn-primary">💰 Sell Your Phone</a>
+            <a href="products.html" class="btn btn-secondary">📱 Buy Phones</a>
+        </div>
+    </div>
+    
+    <div class="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>5000+</h3>
+                    <p>Phones Repaired</p>
+                </div>
+                <div class="stat-card">
+                    <h3>1000+</h3>
+                    <p>Phones Sold</p>
+                </div>
+                <div class="stat-card">
+                    <h3>98%</h3>
+                    <p>Happy Customers</p>
+                </div>
+                <div class="stat-card">
+                    <h3>24/7</h3>
+                    <p>Telegram Support</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="container" id="services">
+        <h2 class="section-title">Our Services</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">🔓</div>
+                <h3>Software Solutions</h3>
+                <ul>
+                    <li>✓ FRP / Google Lock Bypass</li>
+                    <li>✓ Network / SIM Unlock</li>
+                    <li>✓ iCloud Bypass (iPhone)</li>
+                    <li>✓ Pattern/PIN Removal</li>
+                    <li>✓ Firmware Flash</li>
+                    <li>✓ Dead Boot Recovery</li>
+                </ul>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🔧</div>
+                <h3>Hardware Repair</h3>
+                <ul>
+                    <li>✓ Screen Replacement</li>
+                    <li>✓ Battery Replacement</li>
+                    <li>✓ Charging Port Repair</li>
+                    <li>✓ Water Damage Repair</li>
+                    <li>✓ Microphone/Speaker</li>
+                    <li>✓ Button Repair</li>
+                </ul>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">💰</div>
+                <h3>Sell & Buy</h3>
+                <ul>
+                    <li>✓ Sell Used Phones</li>
+                    <li>✓ Buy New Phones</li>
+                    <li>✓ Best Prices</li>
+                    <li>✓ Instant Payment</li>
+                    <li>✓ All Conditions Accepted</li>
+                    <li>✓ Free Data Wipe</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+    <div class="container" id="pricing">
+        <h2 class="section-title">Service Prices</h2>
+        <table class="price-table">
+            <thead>
+                <tr><th>Service</th><th>Price (ETB)</th><th>Time</th>  \n            </thead>
+            <tbody>
+                <tr><td>FRP / Google Lock Bypass</td><td class="price">200 - 500</td><td>10-30 min</td></tr>
+                <tr><td>Network / SIM Unlock</td><td class="price">300 - 800</td><td>10-30 min</td></tr>
+                <tr><td>iCloud Bypass (iPhone X & older)</td><td class="price">500 - 1,500</td><td>15-45 min</td></tr>
+                <tr><td>Screen Replacement (LCD)</td><td class="price">800 - 2,000</td><td>30-60 min</td></tr>
+                <tr><td>Screen Replacement (AMOLED)</td><td class="price">2,000 - 5,000</td><td>30-60 min</td></tr>
+                <tr><td>Battery Replacement</td><td class="price">400 - 1,200</td><td>20-30 min</td></tr>
+                <tr><td>Charging Port Repair</td><td class="price">300 - 800</td><td>20-40 min</td></tr>
+                <tr><td>Water Damage Repair</td><td class="price">300 - 800</td><td>1-2 days</td></tr>
+            </tbody>
+        </table>
+    </div>
+    
+    <div class="contact-section" id="contact">
+        <h2 style="text-align: center; color: #2c5364; margin-bottom: 30px;">📞 Contact FANTA TECH</h2>
+        <div class="contact-grid">
+            <div class="contact-item">
+                <div class="contact-icon">📍</div>
+                <h3>Address</h3>
+                <p>Megenagna, 3rd Floor<br>Near Bank of Abyssinia<br>Addis Ababa, Ethiopia</p>
+            </div>
+            <div class="contact-item">
+                <div class="contact-icon">📞</div>
+                <h3>Phone</h3>
+                <p><a href="tel:0923236565">0923236565</a><br><a href="tel:0934741865">0934741865</a></p>
+            </div>
+            <div class="contact-item">
+                <div class="contact-icon">💬</div>
+                <h3>Telegram</h3>
+                <p><a href="https://t.me/FantaTech12" target="_blank">@FantaTech12</a></p>
+            </div>
+            <div class="contact-item">
+                <div class="contact-icon">📱</div>
+                <h3>WhatsApp</h3>
+                <p><a href="https://wa.me/251923236565" target="_blank">0923236565</a></p>
+            </div>
+            <div class="contact-item">
+                <div class="contact-icon">🕐</div>
+                <h3>Business Hours</h3>
+                <p>Monday - Saturday: 9AM - 6PM<br>Sunday: 10AM - 4PM</p>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="products.html">Phones for Sale</a>
+            <a href="sell.html">Sell Your Phone</a>
+            <a href="#services">Services</a>
+            <a href="#pricing">Prices</a>
+            <a href="#contact">Contact</a>
+        </div>
+        <p>📍 Megenagna, 3rd Floor | 📞 0923236565 / 0934741865 | 💬 @FantaTech12 | 📱 WhatsApp: 0923236565</p>
+        <p>&copy; 2026 FANTA TECH - Mobile Center. All rights reserved.</p>
+    </footer>
+    
+    <a href="https://wa.me/251923236565" class="float-whatsapp" target="_blank">📱</a>
+    <a href="https://t.me/FantaTech12" class="float-telegram" target="_blank">💬</a>
+    <a href="tel:0923236565" class="float-phone">📞</a>
+    
+    <script>
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if(target) target.scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+    </script><script>
+    // Load services from admin panel (localStorage)
+    function loadServicesFromAdmin() {
+        const saved = localStorage.getItem('fantatech_services');
+        if (saved) {
+            const services = JSON.parse(saved);
+            
+            // Update the price table with dynamic services
+            let tableHtml = '<thead><tr><th>Service</th><th>Price (ETB)</th><th>Time</th></tr></thead><tbody>';
+            services.forEach(s => {
+                tableHtml += `<tr>
+                    <td>${s.name}</td>
+                    <td class="price">${s.minPrice} - ${s.maxPrice}</td>
+                    <td>${s.time}</td>
+                </tr>`;
+            });
+            tableHtml += '</tbody>';
+            document.querySelector('.price-table').innerHTML = tableHtml;
+        }
+    }
+    
+    // Load products from admin panel
+    function loadProductsFromAdmin() {
+        const saved = localStorage.getItem('fantatech_products');
+        if (saved && saved.length > 0) {
+            const products = JSON.parse(saved);
+            // Update stats if needed
+            document.querySelectorAll('.stat-card h3')[0].innerHTML = products.length + '+';
+        }
+    }
+    
+    loadServicesFromAdmin();
+    loadProductsFromAdmin();
+</script>
+</body>
+</html>

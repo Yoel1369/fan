@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - FANTA TECH</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f5f5;
+        }
+        
+        .sidebar {
+            width: 260px;
+            background: linear-gradient(180deg, #0f2027, #203a43, #2c5364);
+            color: white;
+            position: fixed;
+            height: 100%;
+            padding: 20px;
+            overflow-y: auto;
+        }
+        
+        .sidebar .logo {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .sidebar .logo h2 {
+            font-size: 1.5rem;
+            background: linear-gradient(135deg, #ff6b35, #f7931e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .sidebar .logo p {
+            font-size: 0.8rem;
+            opacity: 0.7;
+        }
+        
+        .sidebar nav a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: white;
+            text-decoration: none;
+            padding: 12px 15px;
+            margin: 5px 0;
+            border-radius: 10px;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .sidebar nav a:hover, .sidebar nav a.active {
+            background: #ff6b35;
+        }
+        
+        .main-content {
+            margin-left: 260px;
+            padding: 20px;
+        }
+        
+        .header {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        .header h1, .header h2 {
+            color: #2c5364;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            transition: 0.3s;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        
+        .stat-card h3 {
+            font-size: 2rem;
+            color: #ff6b35;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        
+        .btn-primary {
+            background: #28a745;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #218838;
+            transform: translateY(-2px);
+        }
+        
+        .btn-danger {
+            background: #dc3545;
+            color: white;
+        }
+        
+        .btn-danger:hover {
+            background: #c82333;
+        }
+        
+        .btn-warning {
+            background: #ffc107;
+            color: #333;
+        }
+        
+        .btn-service {
+            background: #17a2b8;
+            color: white;
+        }
+        
+        .btn-service:hover {
+            background: #138496;
+        }
+        
+        .products-table, .services-table {
+            background: white;
+            border-radius: 15px;
+            overflow-x: auto;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+        
+        th {
+            background: #2c5364;
+            color: white;
+            position: sticky;
+            top: 0;
+        }
+        
+        tr:hover {
+            background: #f9f9f9;
+        }
+        
+        .product-image {
+            width: 50px;
+            height: 50px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        
+        .edit-btn, .delete-btn {
+            padding: 5px 12px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .edit-btn {
+            background: #ffc107;
+            color: #333;
+        }
+        
+        .delete-btn {
+            background: #dc3545;
+            color: white;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 700px;
+            width: 90%;
+            max-height: 85vh;
+            overflow-y: auto;
+        }
+        
+        .modal-content h2 {
+            color: #2c5364;
+            margin-bottom: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #333;
+        }
+        
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+        
+        .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        
+        .modal-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .modal-buttons button {
+            flex: 1;
+        }
+        
+        /* Image Upload Styles */
+        .image-upload-area {
+            border: 2px dashed #ddd;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 15px;
+            background: #f9f9f9;
+        }
+        
+        .image-upload-area input {
+            margin: 10px 0;
+        }
+        
+        .image-preview-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .image-preview-item {
+            position: relative;
+            width: 80px;
+            height: 80px;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 2px solid #ddd;
+        }
+        
+        .image-preview-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .remove-image {
+            position: absolute;
+            top: 2px;
+            right: 2px;
+            background: red;
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 12px;
+        }
+        
+        #productsPanel, #servicesPanel {
+            display: block;
+        }
+        
+        #servicesPanel {
+            display: none;
+        }
+        
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 200px;
+            }
+            .main-content {
+                margin-left: 200px;
+            }
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <div class="logo">
+            <h2>FANTA TECH</h2>
+            <p>Admin Panel</p>
+        </div>
+        <nav>
+            <a onclick="showPanel('products')" id="productsTab" class="active">📦 Products</a>
+            <a onclick="showPanel('services')" id="servicesTab">🔧 Services</a>
+            <a onclick="openAddModal()">➕ Add New Phone</a>
+            <a href="index.html" target="_blank">🌐 View Website</a>
+            <a onclick="logout()">🚪 Logout</a>
+        </nav>
+    </div>
+    
+    <div class="main-content">
+        <!-- Products Panel -->
+        <div id="productsPanel">
+            <div class="header">
+                <h1>📱 Product Management</h1>
+                <button class="btn-primary" onclick="openAddModal()">+ Add New Phone</button>
+            </div>
+            
+            <div class="stats-grid" id="statsGrid"></div>
+            
+            <div class="products-table">
+                 <table>
+                    <thead>
+                         <tr>
+                            <th>ID</th>
+                            <th>Image</th>
+                            <th>Name</th>
+                            <th>Brand</th>
+                            <th>Price</th>
+                            <th>Condition</th>
+                            <th>Actions</th>
+                         </tr>
+                    </thead>
+                    <tbody id="productsTableBody"></tbody>
+                 </table>
+            </div>
+        </div>
+        
+        <!-- Services Panel -->
+        <div id="servicesPanel">
+            <div class="header">
+                <h2>🔧 Service Management</h2>
+                <button class="btn-service" onclick="openServiceModal()">+ Add New Service</button>
+            </div>
+            
+            <div class="services-table">
+                 <table>
+                    <thead>
+                         <tr>
+                            <th>ID</th>
+                            <th>Service Name</th>
+                            <th>Min Price (ETB)</th>
+                            <th>Max Price (ETB)</th>
+                            <th>Time Estimate</th>
+                            <th>Actions</th>
+                         </tr>
+                    </thead>
+                    <tbody id="servicesTableBody"></tbody>
+                 </table>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Product Modal -->
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <h2 id="modalTitle">Add New Phone</h2>
+            <form id="productForm">
+                <input type="hidden" id="productId">
+                
+                <div class="form-group">
+                    <label>Phone Name *</label>
+                    <input type="text" id="phoneName" required placeholder="e.g., Samsung Galaxy S24 Ultra">
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Brand *</label>
+                        <select id="phoneBrand" required>
+                            <option value="Samsung">Samsung</option>
+                            <option value="Apple">Apple (iPhone)</option>
+                            <option value="Xiaomi">Xiaomi</option>
+                            <option value="Tecno">Tecno</option>
+                            <option value="Infinix">Infinix</option>
+                            <option value="Huawei">Huawei</option>
+                            <option value="Oppo">Oppo</option>
+                            <option value="Vivo">Vivo</option>
+                            <option value="Google">Google</option>
+                            <option value="OnePlus">OnePlus</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Condition *</label>
+                        <select id="phoneCondition" required>
+                            <option value="New">New</option>
+                            <option value="Excellent">Excellent</option>
+                            <option value="Good">Good</option>
+                            <option value="Fair">Fair</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Storage</label>
+                        <input type="text" id="phoneStorage" placeholder="e.g., 256GB">
+                    </div>
+                    <div class="form-group">
+                        <label>RAM</label>
+                        <input type="text" id="phoneRam" placeholder="e.g., 12GB">
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Display</label>
+                        <input type="text" id="phoneDisplay" placeholder="e.g., 6.8-inch AMOLED 120Hz">
+                    </div>
+                    <div class="form-group">
+                        <label>Camera</label>
+                        <input type="text" id="phoneCamera" placeholder="e.g., 200MP + 50MP">
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Battery</label>
+                        <input type="text" id="phoneBattery" placeholder="e.g., 5000mAh">
+                    </div>
+                    <div class="form-group">
+                        <label>Processor</label>
+                        <input type="text" id="phoneProcessor" placeholder="e.g., Snapdragon 8 Gen 3">
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Price (ETB) *</label>
+                        <input type="number" id="phonePrice" required placeholder="e.g., 95000">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea id="phoneDescription" rows="3" placeholder="Phone description..."></textarea>
+                </div>
+                
+                <!-- IMAGE UPLOAD SECTION - UNDER DESCRIPTION -->
+                <div class="form-group">
+                    <label>Upload Images (Up to 10 images)</label>
+                    <div class="image-upload-area" id="imageUploadArea">
+                        <input type="file" id="imageFiles" accept="image/*" multiple onchange="handleImageFiles(this)">
+                        <small>Select up to 10 images (JPG, PNG, GIF)</small>
+                        <div id="imagePreviewContainer" class="image-preview-container"></div>
+                    </div>
+                </div>
+                
+                <div class="modal-buttons">
+                    <button type="submit" class="btn-primary">Save Phone</button>
+                    <button type="button" onclick="closeModal()" class="btn-danger">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Service Modal -->
+    <div id="serviceModal" class="modal">
+        <div class="modal-content">
+            <h2 id="serviceModalTitle">Add New Service</h2>
+            <form id="serviceForm">
+                <input type="hidden" id="serviceId">
+                
+                <div class="form-group">
+                    <label>Service Name *</label>
+                    <input type="text" id="serviceName" required placeholder="e.g., FRP Bypass">
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Min Price (ETB) *</label>
+                        <input type="number" id="serviceMinPrice" required placeholder="e.g., 200">
+                    </div>
+                    <div class="form-group">
+                        <label>Max Price (ETB) *</label>
+                        <input type="number" id="serviceMaxPrice" required placeholder="e.g., 500">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Time Estimate *</label>
+                    <input type="text" id="serviceTime" required placeholder="e.g., 10-30 min">
+                </div>
+                
+                <div class="modal-buttons">
+                    <button type="submit" class="btn-primary">Save Service</button>
+                    <button type="button" onclick="closeServiceModal()" class="btn-danger">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <script>
+        // ============ DATA STORAGE ============
+        let products = [];
+        let services = [];
+        let uploadedImages = [];
+        
+        // ============ IMAGE HANDLING ============
+        function handleImageFiles(input) {
+            const files = Array.from(input.files);
+            const maxImages = 10;
+            
+            if (uploadedImages.length + files.length > maxImages) {
+                alert(`You can only upload up to ${maxImages} images`);
+                return;
+            }
+            
+            files.forEach(file => {
+                if (file.type.startsWith('image/')) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        uploadedImages.push(e.target.result);
+                        updateImagePreview();
+                    };
+                    reader.readAsDataURL(file);
+                }
+            });
+            input.value = '';
+        }
+        
+        function updateImagePreview() {
+            const container = document.getElementById('imagePreviewContainer');
+            container.innerHTML = '';
+            uploadedImages.forEach((img, index) => {
+                const div = document.createElement('div');
+                div.className = 'image-preview-item';
+                div.innerHTML = `
+                    <img src="${img}">
+                    <span class="remove-image" onclick="removeImage(${index})">×</span>
+                `;
+                container.appendChild(div);
+            });
+        }
+        
+        function removeImage(index) {
+            uploadedImages.splice(index, 1);
+            updateImagePreview();
+        }
+        
+        function resetImages() {
+            uploadedImages = [];
+            updateImagePreview();
+            document.getElementById('imageFiles').value = '';
+        }
+        
+        // ============ LOAD DATA ============
+        function loadProducts() {
+            const saved = localStorage.getItem('fantatech_products');
+            if (saved) {
+                products = JSON.parse(saved);
+            } else {
+                products = [
+                    { id: 1, name: "Samsung Galaxy S24 Ultra", brand: "Samsung", storage: "512GB", ram: "12GB", display: "6.8-inch Dynamic AMOLED 120Hz", camera: "200MP + 50MP + 12MP + 10MP", battery: "5000mAh", processor: "Snapdragon 8 Gen 3", condition: "New", price: 95000, description: "Latest Samsung flagship with AI features", images: ["https://images.unsplash.com/photo-1610945264803-c22b62d2a7b3?w=500&h=500&fit=crop"] },
+                    { id: 2, name: "iPhone 15 Pro Max", brand: "Apple", storage: "512GB", ram: "8GB", display: "6.7-inch Super Retina XDR 120Hz", camera: "48MP + 12MP + 12MP", battery: "4422mAh", processor: "A17 Pro", condition: "New", price: 120000, description: "Apple latest with USB-C", images: ["https://images.unsplash.com/photo-1695048133142-1a20484d2569?w=500&h=500&fit=crop"] }
+                ];
+                saveProducts();
+            }
+            updateStats();
+            displayProducts();
+        }
+        
+        function loadServices() {
+            const saved = localStorage.getItem('fantatech_services');
+            if (saved) {
+                services = JSON.parse(saved);
+            } else {
+                services = [
+                    { id: 1, name: "FRP / Google Lock Bypass", minPrice: 200, maxPrice: 500, time: "10-30 min" },
+                    { id: 2, name: "Network / SIM Unlock", minPrice: 300, maxPrice: 800, time: "10-30 min" },
+                    { id: 3, name: "iCloud Bypass (iPhone X & older)", minPrice: 500, maxPrice: 1500, time: "15-45 min" },
+                    { id: 4, name: "Screen Replacement (LCD)", minPrice: 800, maxPrice: 2000, time: "30-60 min" },
+                    { id: 5, name: "Screen Replacement (AMOLED)", minPrice: 2000, maxPrice: 5000, time: "30-60 min" },
+                    { id: 6, name: "Battery Replacement", minPrice: 400, maxPrice: 1200, time: "20-30 min" },
+                    { id: 7, name: "Charging Port Repair", minPrice: 300, maxPrice: 800, time: "20-40 min" },
+                    { id: 8, name: "Water Damage Repair", minPrice: 300, maxPrice: 800, time: "1-2 days" }
+                ];
+                saveServices();
+            }
+            displayServices();
+        }
+        
+        // ============ SAVE DATA ============
+        function saveProducts() {
+            localStorage.setItem('fantatech_products', JSON.stringify(products));
+        }
+        
+        function saveServices() {
+            localStorage.setItem('fantatech_services', JSON.stringify(services));
+        }
+        
+        // ============ PRODUCT FUNCTIONS ============
+        function updateStats() {
+            const stats = document.getElementById('statsGrid');
+            const total = products.length;
+            const newCount = products.filter(p => p.condition === 'New').length;
+            const excellentCount = products.filter(p => p.condition === 'Excellent').length;
+            const totalValue = products.reduce((sum, p) => sum + p.price, 0);
+            
+            stats.innerHTML = `
+                <div class="stat-card"><h3>${total}</h3><p>Total Products</p></div>
+                <div class="stat-card"><h3>${newCount}</h3><p>New Phones</p></div>
+                <div class="stat-card"><h3>${excellentCount}</h3><p>Excellent Condition</p></div>
+                <div class="stat-card"><h3>${totalValue.toLocaleString()} ETB</h3><p>Total Value</p></div>
+            `;
+        }
+        
+        function displayProducts() {
+            const tbody = document.getElementById('productsTableBody');
+            tbody.innerHTML = products.map(p => `
+                <tr>
+                    <td>${p.id}</td>
+                    <td><img src="${p.images && p.images[0] ? p.images[0] : 'https://via.placeholder.com/50'}" class="product-image" onerror="this.src='https://via.placeholder.com/50'"></td>
+                    <td>${p.name}</td>
+                    <td>${p.brand}</td>
+                    <td>${p.price.toLocaleString()} ETB</td>
+                    <td><span style="background:${p.condition === 'New' ? '#28a745' : p.condition === 'Excellent' ? '#17a2b8' : '#ffc107'}; padding:4px 8px; border-radius:20px; font-size:11px; color:white;">${p.condition}</span></td>
+                    <td class="action-buttons">
+                        <button class="edit-btn" onclick="editProduct(${p.id})">Edit</button>
+                        <button class="delete-btn" onclick="deleteProduct(${p.id})">Delete</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+        
+        function openAddModal() {
+            document.getElementById('modalTitle').textContent = 'Add New Phone';
+            document.getElementById('productForm').reset();
+            document.getElementById('productId').value = '';
+            document.getElementById('phoneCondition').value = 'New';
+            document.getElementById('phoneBrand').value = 'Samsung';
+            resetImages();
+            document.getElementById('productModal').style.display = 'flex';
+        }
+        
+        function editProduct(id) {
+            const product = products.find(p => p.id === id);
+            if (!product) return;
+            
+            document.getElementById('modalTitle').textContent = 'Edit Phone';
+            document.getElementById('productId').value = product.id;
+            document.getElementById('phoneName').value = product.name;
+            document.getElementById('phoneBrand').value = product.brand;
+            document.getElementById('phoneStorage').value = product.storage || '';
+            document.getElementById('phoneRam').value = product.ram || '';
+            document.getElementById('phoneDisplay').value = product.display || '';
+            document.getElementById('phoneCamera').value = product.camera || '';
+            document.getElementById('phoneBattery').value = product.battery || '';
+            document.getElementById('phoneProcessor').value = product.processor || '';
+            document.getElementById('phoneCondition').value = product.condition;
+            document.getElementById('phonePrice').value = product.price;
+            document.getElementById('phoneDescription').value = product.description || '';
+            
+            resetImages();
+            if (product.images && product.images.length) {
+                uploadedImages = [...product.images];
+                updateImagePreview();
+            }
+            
+            document.getElementById('productModal').style.display = 'flex';
+        }
+        
+        function deleteProduct(id) {
+            if (confirm('Are you sure you want to delete this phone?')) {
+                products = products.filter(p => p.id !== id);
+                saveProducts();
+                updateStats();
+                displayProducts();
+                alert('Phone deleted successfully!');
+            }
+        }
+        
+        function closeModal() {
+            document.getElementById('productModal').style.display = 'none';
+            resetImages();
+        }
+        
+        document.getElementById('productForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const id = document.getElementById('productId').value;
+            
+            const productData = {
+                id: id ? parseInt(id) : Date.now(),
+                name: document.getElementById('phoneName').value,
+                brand: document.getElementById('phoneBrand').value,
+                storage: document.getElementById('phoneStorage').value,
+                ram: document.getElementById('phoneRam').value,
+                display: document.getElementById('phoneDisplay').value,
+                camera: document.getElementById('phoneCamera').value,
+                battery: document.getElementById('phoneBattery').value,
+                processor: document.getElementById('phoneProcessor').value,
+                condition: document.getElementById('phoneCondition').value,
+                price: parseInt(document.getElementById('phonePrice').value),
+                description: document.getElementById('phoneDescription').value,
+                images: uploadedImages.length ? uploadedImages : ['https://via.placeholder.com/500?text=📱']
+            };
+            
+            if (id) {
+                const index = products.findIndex(p => p.id === parseInt(id));
+                if (index !== -1) {
+                    products[index] = productData;
+                    alert('Phone updated successfully!');
+                }
+            } else {
+                products.push(productData);
+                alert('Phone added successfully!');
+            }
+            
+            saveProducts();
+            updateStats();
+            displayProducts();
+            closeModal();
+        });
+        
+        // ============ SERVICE FUNCTIONS ============
+        function displayServices() {
+            const tbody = document.getElementById('servicesTableBody');
+            tbody.innerHTML = services.map(s => `
+                <tr>
+                    <td>${s.id}</td>
+                    <td>${s.name}</td>
+                    <td>${s.minPrice}</td>
+                    <td>${s.maxPrice}</td>
+                    <td>${s.time}</td>
+                    <td class="action-buttons">
+                        <button class="edit-btn" onclick="editService(${s.id})">Edit</button>
+                        <button class="delete-btn" onclick="deleteService(${s.id})">Delete</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+        
+        function openServiceModal() {
+            document.getElementById('serviceModalTitle').textContent = 'Add New Service';
+            document.getElementById('serviceForm').reset();
+            document.getElementById('serviceId').value = '';
+            document.getElementById('serviceModal').style.display = 'flex';
+        }
+        
+        function editService(id) {
+            const service = services.find(s => s.id === id);
+            if (!service) return;
+            
+            document.getElementById('serviceModalTitle').textContent = 'Edit Service';
+            document.getElementById('serviceId').value = service.id;
+            document.getElementById('serviceName').value = service.name;
+            document.getElementById('serviceMinPrice').value = service.minPrice;
+            document.getElementById('serviceMaxPrice').value = service.maxPrice;
+            document.getElementById('serviceTime').value = service.time;
+            document.getElementById('serviceModal').style.display = 'flex';
+        }
+        
+        function deleteService(id) {
+            if (confirm('Are you sure you want to delete this service?')) {
+                services = services.filter(s => s.id !== id);
+                saveServices();
+                displayServices();
+                alert('Service deleted successfully!');
+            }
+        }
+        
+        function closeServiceModal() {
+            document.getElementById('serviceModal').style.display = 'none';
+        }
+        
+        document.getElementById('serviceForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const id = document.getElementById('serviceId').value;
+            const serviceData = {
+                id: id ? parseInt(id) : Date.now(),
+                name: document.getElementById('serviceName').value,
+                minPrice: parseInt(document.getElementById('serviceMinPrice').value),
+                maxPrice: parseInt(document.getElementById('serviceMaxPrice').value),
+                time: document.getElementById('serviceTime').value
+            };
+            
+            if (id) {
+                const index = services.findIndex(s => s.id === parseInt(id));
+                if (index !== -1) {
+                    services[index] = serviceData;
+                    alert('Service updated successfully!');
+                }
+            } else {
+                services.push(serviceData);
+                alert('Service added successfully!');
+            }
+            
+            saveServices();
+            displayServices();
+            closeServiceModal();
+        });
+        
+        // ============ PANEL SWITCHING ============
+        function showPanel(panel) {
+            const productsPanel = document.getElementById('productsPanel');
+            const servicesPanel = document.getElementById('servicesPanel');
+            const productsTab = document.getElementById('productsTab');
+            const servicesTab = document.getElementById('servicesTab');
+            
+            if (panel === 'products') {
+                productsPanel.style.display = 'block';
+                servicesPanel.style.display = 'none';
+                productsTab.classList.add('active');
+                servicesTab.classList.remove('active');
+                loadProducts();
+            } else {
+                productsPanel.style.display = 'none';
+                servicesPanel.style.display = 'block';
+                productsTab.classList.remove('active');
+                servicesTab.classList.add('active');
+                loadServices();
+            }
+        }
+        
+        // ============ LOGOUT ============
+        function logout() {
+            sessionStorage.removeItem('adminLoggedIn');
+            window.location.href = 'admin.html';
+        }
+        
+        // ============ CHECK LOGIN ============
+        if (!sessionStorage.getItem('adminLoggedIn')) {
+            window.location.href = 'admin.html';
+        }
+        
+        // ============ INITIALIZE ============
+        loadProducts();
+        loadServices();
+        
+        // Close modals when clicking outside
+        window.onclick = function(event) {
+            const productModal = document.getElementById('productModal');
+            const serviceModal = document.getElementById('serviceModal');
+            if (event.target === productModal) {
+                closeModal();
+            }
+            if (event.target === serviceModal) {
+                closeServiceModal();
+            }
+        }
+    </script>
+</body>
+</html>
